@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecretAr - Мессенджер нового поколения</title>
+    <style>
+        /* ВАШ СТИЛЬНЫЙ КОД ОСТАЕТСЯ БЕЗ ИЗМЕНЕНИЙ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-bg: #0a0e17;
+            --secondary-bg: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, #0f172a 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* ... ВЕСЬ ОСТАЛЬНОЙ CSS КОД БЕЗ ИЗМЕНЕНИЙ ... */
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .registration-card {
+                max-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <h1>SecretAr</h1>
+            </div>
+            <p class="tagline">Безопасный мессенджер с синхронизацией между устройствами. Ваши сообщения защищены.</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="registration-card">
+                <div class="tab-buttons" id="mainTabs">
+                    <button class="tab-btn active" id="loginTabBtn">Вход</button>
+                    <button class="tab-btn" id="registerTabBtn">Регистрация</button>
+                </div>
+
+                <div id="loginForm">
+                    <div class="card-header">
+                        <h2>Вход в аккаунт</h2>
+                        <p>Войдите в свой аккаунт SecretAr</p>
+                    </div>
+                    
+                    <form id="loginFormElement">
+                        <div class="form-group">
+                            <label for="loginEmail">Электронная почта</label>
+                            <input type="email" id="loginEmail" class="form-control" placeholder="Введите вашу почту" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword">Пароль</label>
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Введите ваш пароль" required>
+                        </div>
+                        
+                        <button type="submit" class="btn" id="loginBtn">
+                            <span class="btn-text">Войти в аккаунт</span>
+                        </button>
+                        
+                        <div id="loginMessage"></div>
+                        
+                        <div class="login-link">
+                            <a href="#" id="forgotPasswordLink">Забыли пароль?</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="registerForm" class="hidden">
+                    <div class="card-header">
+                        <h2>Создать аккаунт</h2>
+                        <p>Присоединяйтесь к SecretAr сегодня</p>
+                    </div>
+                    
+                    <form id="registrationForm">
+                        <div class="form-group">
+                            <label for="email">Электронная почта</label>
+                            <input type="email" id="email" class="form-control" placeholder="Введите вашу почту" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Пароль</label>
+                            <input type="password" id="password" class="form-control" placeholder="Создайте надежный пароль" required>
+                            <div class="password-strength">
+                                <div class="strength-bar" id="passwordStrength"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">Подтверждение пароля</label>
+                            <input type="password" id="confirmPassword" class="form-control" placeholder="Повторите пароль" required>
+                            <div class="password-strength">
+                                <div class="strength-bar" id="confirmPasswordStrength"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">Я соглашаюсь с <a href="#">Условиями использования</a> и <a href="#">Политикой конфиденциальности</a></label>
+                        </div>
+                        
+                        <button type="submit" class="btn" id="registerBtn">
+                            <span class="btn-text">Создать аккаунт</span>
+                        </button>
+                        
+                        <div id="registerMessage"></div>
+                    </form>
+                </div>
+
+                <div id="verifyForm" class="hidden verification-section">
+                    <div class="card-header">
+                        <h2>Подтверждение Email</h2>
+                        <p>Мы отправили код на вашу почту</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="verificationCode">Код подтверждения</label>
+                        <div class="verification-code">
+                            <input type="text" id="verificationCode" class="form-control" placeholder="Введите 6-значный код" maxlength="6" required>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" id="verifyBtn">
+                        <span class="btn-text">Подтвердить Email</span>
+                    </button>
+                    
+                    <div class="resend-code">
+                        Не получили код? <a href="#" id="resendCode">Отправить повторно</a>
+                        <span id="countdown" class="hidden"></span>
+                    </div>
+                    
+                    <div id="verifyMessage"></div>
+                </div>
+
+                <div id="forgotPasswordForm" class="hidden verification-section">
+                    <div class="card-header">
+                        <h2>Восстановление пароля</h2>
+                        <p>Введите ваш email для получения кода сброса</p>
+                    </div>
+                    
+                    <form id="forgotPasswordFormElement">
+                        <div class="form-group">
+                            <label for="forgotEmail">Электронная почта</label>
+                            <input type="email" id="forgotEmail" class="form-control" placeholder="Введите ваш email" required>
+                        </div>
+                        
+                        <button type="submit" class="btn" id="forgotPasswordBtn">
+                            <span class="btn-text">Отправить код сброса</span>
+                        </button>
+                        
+                        <div id="forgotPasswordMessage"></div>
+                    </form>
+
+                    <div class="back-link">
+                        <a href="#" id="backToLoginFromForgot">← Вернуться ко входу</a>
+                    </div>
+                </div>
+
+                <div id="resetPasswordForm" class="hidden verification-section">
+                    <div class="card-header">
+                        <h2>Сброс пароля</h2>
+                        <p>Введите код из письма и новый пароль</p>
+                    </div>
+                    
+                    <form id="resetPasswordFormElement">
+                        <div class="form-group">
+                            <label for="resetCode">Код сброса</label>
+                            <div class="verification-code">
+                                <input type="text" id="resetCode" class="form-control" placeholder="Введите 6-значный код" maxlength="6" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newPassword">Новый пароль</label>
+                            <input type="password" id="newPassword" class="form-control" placeholder="Введите новый пароль" required>
+                            <div class="password-strength">
+                                <div class="strength-bar" id="newPasswordStrength"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmNewPassword">Подтверждение пароля</label>
+                            <input type="password" id="confirmNewPassword" class="form-control" placeholder="Повторите новый пароль" required>
+                            <div class="password-strength">
+                                <div class="strength-bar" id="confirmNewPasswordStrength"></div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn" id="resetPasswordBtn">
+                            <span class="btn-text">Сбросить пароль</span>
+                        </button>
+                        
+                        <div id="resetPasswordMessage"></div>
+                    </form>
+
+                    <div class="resend-code">
+                        Не получили код? <a href="#" id="resendResetCode">Отправить повторно</a>
+                        <span id="resetCountdown" class="hidden"></span>
+                    </div>
+
+                    <div class="back-link">
+                        <a href="#" id="backToForgotPassword">← Вернуться к запросу сброса</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 SecretAr. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script>
+        // ⭐⭐ ВАЖНО: Добавлена эта строка для работы на хостинге ⭐⭐
+        const API_BASE_URL = window.location.origin;
+
+        let currentEmail = '';
+        let resendTimer = null;
+        let resendTime = 60;
+        let resetResendTimer = null;
+        let resetResendTime = 60;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const newPasswordInput = document.getElementById('newPassword');
+            const confirmNewPasswordInput = document.getElementById('confirmNewPassword');
+            
+            const registrationForm = document.getElementById('registrationForm');
+            const registerBtn = document.getElementById('registerBtn');
+            const verifyBtn = document.getElementById('verifyBtn');
+            const resendCodeLink = document.getElementById('resendCode');
+            const countdownElement = document.getElementById('countdown');
+            
+            const loginForm = document.getElementById('loginFormElement');
+            const loginBtn = document.getElementById('loginBtn');
+            const loginTabBtn = document.getElementById('loginTabBtn');
+            const registerTabBtn = document.getElementById('registerTabBtn');
+            const mainTabs = document.getElementById('mainTabs');
+
+            const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+            const forgotPasswordForm = document.getElementById('forgotPasswordFormElement');
+            const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+            const resetPasswordForm = document.getElementById('resetPasswordFormElement');
+            const resetPasswordBtn = document.getElementById('resetPasswordBtn');
+            const backToLoginFromForgot = document.getElementById('backToLoginFromForgot');
+            const backToForgotPassword = document.getElementById('backToForgotPassword');
+            const resendResetCode = document.getElementById('resendResetCode');
+
+            // Переключение между вкладками
+            loginTabBtn.addEventListener('click', function() {
+                showLoginForm();
+            });
+
+            registerTabBtn.addEventListener('click', function() {
+                showRegisterForm();
+            });
+
+            // Ссылка "Забыли пароль?"
+            forgotPasswordLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showForgotPasswordForm();
+            });
+
+            // Кнопки возврата
+            backToLoginFromForgot.addEventListener('click', function(e) {
+                e.preventDefault();
+                showLoginForm();
+            });
+
+            backToForgotPassword.addEventListener('click', function(e) {
+                e.preventDefault();
+                showForgotPasswordForm();
+            });
+
+            function showLoginForm() {
+                document.getElementById('loginForm').classList.remove('hidden');
+                document.getElementById('registerForm').classList.add('hidden');
+                document.getElementById('verifyForm').classList.add('hidden');
+                document.getElementById('forgotPasswordForm').classList.add('hidden');
+                document.getElementById('resetPasswordForm').classList.add('hidden');
+                mainTabs.classList.remove('hidden');
+                loginTabBtn.classList.add('active');
+                registerTabBtn.classList.remove('active');
+                clearMessages();
+            }
+
+            function showRegisterForm() {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('registerForm').classList.remove('hidden');
+                document.getElementById('verifyForm').classList.add('hidden');
+                document.getElementById('forgotPasswordForm').classList.add('hidden');
+                document.getElementById('resetPasswordForm').classList.add('hidden');
+                mainTabs.classList.remove('hidden');
+                loginTabBtn.classList.remove('active');
+                registerTabBtn.classList.add('active');
+                clearMessages();
+            }
+
+            function showForgotPasswordForm() {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('registerForm').classList.add('hidden');
+                document.getElementById('verifyForm').classList.add('hidden');
+                document.getElementById('forgotPasswordForm').classList.remove('hidden');
+                document.getElementById('resetPasswordForm').classList.add('hidden');
+                mainTabs.classList.add('hidden');
+                clearMessages();
+            }
+
+            function showResetPasswordForm() {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('registerForm').classList.add('hidden');
+                document.getElementById('verifyForm').classList.add('hidden');
+                document.getElementById('forgotPasswordForm').classList.add('hidden');
+                document.getElementById('resetPasswordForm').classList.remove('hidden');
+                mainTabs.classList.add('hidden');
+                clearMessages();
+            }
+
+            function clearMessages() {
+                document.getElementById('registerMessage').style.display = 'none';
+                document.getElementById('loginMessage').style.display = 'none';
+                document.getElementById('verifyMessage').style.display = 'none';
+                document.getElementById('forgotPasswordMessage').style.display = 'none';
+                document.getElementById('resetPasswordMessage').style.display = 'none';
+            }
+
+            // Обработчики для индикаторов пароля
+            passwordInput.addEventListener('input', function() {
+                const password = passwordInput.value;
+                updatePasswordStrength(password, 'passwordStrength');
+                updateConfirmPasswordMatch();
+            });
+
+            confirmPasswordInput.addEventListener('input', function() {
+                updateConfirmPasswordMatch();
+            });
+
+            newPasswordInput.addEventListener('input', function() {
+                const password = newPasswordInput.value;
+                updatePasswordStrength(password, 'newPasswordStrength');
+                updateConfirmNewPasswordMatch();
+            });
+
+            confirmNewPasswordInput.addEventListener('input', function() {
+                updateConfirmNewPasswordMatch();
+            });
+
+            // ⭐⭐ ИЗМЕНЕНО: Добавлен API_BASE_URL ⭐⭐
+            // Обработка отправки формы регистрации
+            registrationForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const messageDiv = document.getElementById('registerMessage');
+
+                if (password !== confirmPassword) {
+                    showMessage(messageDiv, 'Пароли не совпадают!', 'error');
+                    return;
+                }
+
+                if (!document.getElementById('terms').checked) {
+                    showMessage(messageDiv, 'Необходимо принять условия использования', 'error');
+                    return;
+                }
+
+                setButtonLoading(registerBtn, true);
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/register`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        currentEmail = email;
+                        document.getElementById('registerForm').classList.add('hidden');
+                        document.getElementById('verifyForm').classList.remove('hidden');
+                        showMessage(messageDiv, '', 'success');
+                        startResendTimer();
+                    } else {
+                        showMessage(messageDiv, data.error, 'error');
+                    }
+                } catch (error) {
+                    showMessage(messageDiv, 'Ошибка соединения с сервером', 'error');
+                } finally {
+                    setButtonLoading(registerBtn, false);
+                }
+            });
+
+            // ⭐⭐ ИЗМЕНЕНО: Добавлен API_BASE_URL ⭐⭐
+            // Обработка входа
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                const messageDiv = document.getElementById('loginMessage');
+
+                setButtonLoading(loginBtn, true);
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/login`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showMessage(messageDiv, '✅ Вход выполнен успешно! Перенаправление...', 'success');
+                        setTimeout(() => {
+                            window.location.href = '/success';
+                        }, 1500);
+                    } else {
+                        showMessage(messageDiv, data.error, 'error');
+                    }
+                } catch (error) {
+                    showMessage(messageDiv, 'Ошибка соединения с сервером', 'error');
+                } finally {
+                    setButtonLoading(loginBtn, false);
+                }
+            });
+
+            // ⭐⭐ ИЗМЕНЕНО: Добавлен API_BASE_URL ⭐⭐
+            // Обработка запроса сброса пароля
+            forgotPasswordForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('forgotEmail').value;
+                const messageDiv = document.getElementById('forgotPasswordMessage');
+
+                setButtonLoading(forgotPasswordBtn, true);
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/forgot-password`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        currentEmail = email;
+                        showResetPasswordForm();
+                        showMessage(messageDiv, '', 'success');
+                        startResetResendTimer();
+                    } else {
+                        showMessage(messageDiv, data.error, 'error');
+                    }
+                } catch (error) {
+                    showMessage(messageDiv, 'Ошибка соединения с сервером', 'error');
+                } finally {
+                    setButtonLoading(forgotPasswordBtn, false);
+                }
+            });
+
+            // ⭐⭐ ИЗМЕНЕНО: Добавлен API_BASE_URL ⭐⭐
+            // Обработка сброса пароля
+            resetPasswordForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const code = document.getElementById('resetCode').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+                const messageDiv = document.getElementById('resetPasswordMessage');
+
+                if (newPassword !== confirmNewPassword) {
+                    showMessage(messageDiv, 'Пароли не совпадают!', 'error');
+                    return;
+                }
+
+                if (!code || code.length !== 6) {
+                    showMessage(messageDiv, 'Введите 6-значный код', 'error');
+                    return;
+                }
+
+                setButtonLoading(resetPasswordBtn, true);
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/reset-password`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ 
+                            email: currentEmail, 
+                            code, 
+                            newPassword 
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showMessage(messageDiv, '✅ Пароль успешно изменен! Теперь вы можете войти.', 'success');
+                        setTimeout(() => {
+                            showLoginForm();
+                        }, 2000);
+                    } else {
+                        showMessage(messageDiv, data.error, 'error');
+                    }
+                } catch (error) {
+                    showMessage(messageDiv, 'Ошибка соединения с сервером', 'error');
+                } finally {
+                    setButtonLoading(resetPasswordBtn, false);
+                }
+            });
+
+            // ⭐⭐ ИЗМЕНЕНО: Добавлен API_BASE_URL ⭐⭐
+            // Обработка подтверждения email
+            verifyBtn.addEventListener('click', async function() {
+                const code = document.getElementById('verificationCode').value;
+                const messageDiv = document.getElementById('verifyMessage');
+
+                if (!code || code.length !== 6) {
+                    showMessage(messageDiv, 'Введите 6-значный код', 'error');
+                    return;
+                }
+
+                setButtonLoading(verifyBtn, true);
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/verify`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email: currentEmail, code })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showMessage(messageDiv, '✅ Email успешно подтвержден! Теперь вы можете войти.', 'success');
+                        setTimeout(() => {
+                            showLoginForm();
+                        }, 2000);
+                    } else {
+                        showMessage(messageDiv, data.error, 'error');
+                    }
+                } catch (error) {
+                    showMessage(messageDiv, 'Ошибка соединения с сервером', 'error');
+                } finally {
+                    setButtonLoading(verifyBtn, false);
+                }
+            });
+
+            // ⭐⭐ ИЗМЕНЕНО: Добавлен API_BASE_URL ⭐⭐
+            // Повторная отправка кода подтверждения
+            resendCodeLink.addEventListener('click', async function(e) {
+                e.preventDefault();
+                
+                if (resendCodeLink.classList.contains('disabled')) {
+                    return;
+                }
+
+                setButtonLoading(resendCodeLink, true);
+                const messageDiv = document.getElementById('verifyMessage');
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/resend-code`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email: currentEmail })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showMessage(messageDiv, '✅ Код отправлен повторно!', 'success');
+                        startResendTimer();
+                    } else {
+                        showMessage(messageDiv, data.error, 'error');
+                    }
+                } catch (error) {
+                    showMessage(messageDiv, 'Ошибка соединения с сервером', 'error');
+                } finally {
+                    setButtonLoading(resendCodeLink, false);
+                }
+            });
+
+            // ⭐⭐ ИЗМЕНЕНО: Добавлен API_BASE_URL ⭐⭐
+            // Повторная отправка кода сброса
+            resendResetCode.addEventListener('click', async function(e) {
+                e.preventDefault();
+                
+                if (resendResetCode.classList.contains('disabled')) {
+                    return;
+                }
+
+                setButtonLoading(resendResetCode, true);
+                const messageDiv = document.getElementById('resetPasswordMessage');
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/forgot-password`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email: currentEmail })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showMessage(messageDiv, '✅ Код отправлен повторно!', 'success');
+                        startResetResendTimer();
+                    } else {
+                        showMessage(messageDiv, data.error, 'error');
+                    }
+                } catch (error) {
+                    showMessage(messageDiv, 'Ошибка соединения с сервером', 'error');
+                } finally {
+                    setButtonLoading(resendResetCode, false);
+                }
+            });
+
+            // Автопереход между полями кода
+            document.getElementById('verificationCode').addEventListener('input', function(e) {
+                if (e.target.value.length === 6) {
+                    document.getElementById('verifyBtn').click();
+                }
+            });
+
+            document.getElementById('resetCode').addEventListener('input', function(e) {
+                if (e.target.value.length === 6) {
+                    document.getElementById('newPassword').focus();
+                }
+            });
+        });
+
+        function updatePasswordStrength(password, elementId) {
+            const passwordStrength = document.getElementById(elementId);
+            
+            // Полностью сбрасываем индикатор
+            passwordStrength.className = 'strength-bar';
+            passwordStrength.style.width = '0';
+            
+            // Если поле пустое - выходим
+            if (!password) {
+                return;
+            }
+            
+            let strength = 0;
+            
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            // Установка класса в зависимости от силы
+            if (strength <= 2) {
+                passwordStrength.classList.add('strength-weak');
+            } else if (strength === 3) {
+                passwordStrength.classList.add('strength-medium');
+            } else {
+                passwordStrength.classList.add('strength-strong');
+            }
+        }
+
+        function updateConfirmPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const confirmStrength = document.getElementById('confirmPasswordStrength');
+            
+            // Сбрасываем индикатор
+            confirmStrength.className = 'strength-bar';
+            confirmStrength.style.width = '0';
+            
+            // Если поле пустое - выходим
+            if (!confirmPassword) {
+                return;
+            }
+            
+            // Проверяем совпадение паролей
+            if (password === confirmPassword && password.length > 0) {
+                confirmStrength.classList.add('strength-match');
+            } else {
+                confirmStrength.classList.add('strength-mismatch');
+            }
+        }
+
+        function updateConfirmNewPasswordMatch() {
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+            const confirmStrength = document.getElementById('confirmNewPasswordStrength');
+            
+            // Сбрасываем индикатор
+            confirmStrength.className = 'strength-bar';
+            confirmStrength.style.width = '0';
+            
+            // Если поле пустое - выходим
+            if (!confirmNewPassword) {
+                return;
+            }
+            
+            // Проверяем совпадение паролей
+            if (newPassword === confirmNewPassword && newPassword.length > 0) {
+                confirmStrength.classList.add('strength-match');
+            } else {
+                confirmStrength.classList.add('strength-mismatch');
+            }
+        }
+
+        function showMessage(element, text, type) {
+            element.textContent = text;
+            element.className = `message ${type}`;
+            element.style.display = text ? 'block' : 'none';
+        }
+
+        function setButtonLoading(button, isLoading) {
+            const btnText = button.querySelector('.btn-text');
+            if (isLoading) {
+                button.disabled = true;
+                btnText.innerHTML = '<div class="loader"></div>Загрузка...';
+            } else {
+                button.disabled = false;
+                if (button.id === 'registerBtn') {
+                    btnText.textContent = 'Создать аккаунт';
+                } else if (button.id === 'loginBtn') {
+                    btnText.textContent = 'Войти в аккаунт';
+                } else if (button.id === 'verifyBtn') {
+                    btnText.textContent = 'Подтвердить Email';
+                } else if (button.id === 'forgotPasswordBtn') {
+                    btnText.textContent = 'Отправить код сброса';
+                } else if (button.id === 'resetPasswordBtn') {
+                    btnText.textContent = 'Сбросить пароль';
+                } else {
+                    btnText.textContent = button.textContent;
+                }
+            }
+        }
+
+        function startResendTimer() {
+            const resendCodeLink = document.getElementById('resendCode');
+            const countdownElement = document.getElementById('countdown');
+            
+            resendCodeLink.classList.add('disabled');
+            resendCodeLink.style.pointerEvents = 'none';
+            countdownElement.classList.remove('hidden');
+            
+            resendTime = 60;
+            updateCountdown(countdownElement, resendTime);
+            
+            resendTimer = setInterval(() => {
+                resendTime--;
+                updateCountdown(countdownElement, resendTime);
+                
+                if (resendTime <= 0) {
+                    clearInterval(resendTimer);
+                    resendCodeLink.classList.remove('disabled');
+                    resendCodeLink.style.pointerEvents = 'auto';
+                    countdownElement.classList.add('hidden');
+                }
+            }, 1000);
+        }
+
+        function startResetResendTimer() {
+            const resendResetCode = document.getElementById('resendResetCode');
+            const resetCountdownElement = document.getElementById('resetCountdown');
+            
+            resendResetCode.classList.add('disabled');
+            resendResetCode.style.pointerEvents = 'none';
+            resetCountdownElement.classList.remove('hidden');
+            
+            resetResendTime = 60;
+            updateCountdown(resetCountdownElement, resetResendTime);
+            
+            resetResendTimer = setInterval(() => {
+                resetResendTime--;
+                updateCountdown(resetCountdownElement, resetResendTime);
+                
+                if (resetResendTime <= 0) {
+                    clearInterval(resetResendTimer);
+                    resendResetCode.classList.remove('disabled');
+                    resendResetCode.style.pointerEvents = 'auto';
+                    resetCountdownElement.classList.add('hidden');
+                }
+            }, 1000);
+        }
+
+        function updateCountdown(element, time) {
+            element.textContent = ` (${time} сек)`;
+        }
+    </script>
+</body>
+</html>
